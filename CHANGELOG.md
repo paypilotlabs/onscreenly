@@ -5,6 +5,7 @@ All notable changes to Onscreenly. Versions follow [Semantic Versioning](https:/
 ## [Unreleased]
 
 ### Added
+- Copy saved meetings or export them as Markdown, with an optional separate auto-save folder.
 - **Report a problem** in the guide (Help): opens a new GitHub issue in your browser with only the app version and system filled in.
 - A notice when a newer version is out, with **Download**. The installed app asks GitHub's releases page once per launch; turn it off in Settings › API keys › Your data › New versions.
 

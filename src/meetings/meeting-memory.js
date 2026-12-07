@@ -82,6 +82,15 @@ function createMeetingMemory(opts) {
         notesAt: now(),
         notesTurns: m.transcript.length
       });
+      // Export only after notes are persisted. An export failure must not mark a
+      // successful LLM notes write as failed or trigger another provider call.
+      if (typeof opts.onNotesWritten === 'function') {
+        try {
+          await opts.onNotesWritten(store.get(m.id) || m);
+        } catch (exportError) {
+          log(`automatic Markdown export failed for meeting ${m.id}: ${exportError && exportError.message}`);
+        }
+      }
       log(`notes written for meeting ${m.id} (${m.transcript.length} turns)`);
       return notes;
     } catch (e) {
