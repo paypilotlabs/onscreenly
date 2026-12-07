@@ -269,6 +269,23 @@
               <button id="meeting-archive" class="s-action btn btn-secondary compact hidden">Archive and start fresh</button>
               <button id="meeting-delete" class="s-action btn btn-secondary compact">Delete meeting history…</button>
             </div>
+            <div class="s-field">
+              <span class="s-field-label">Automatic Markdown export</span>
+              <div class="s-field-stack">
+                <p class="s-help">Newly generated meeting notes are saved to this separate folder. Existing meetings can be exported below.</p>
+                <p id="meeting-export-folder" class="s-note" aria-live="polite">No export folder selected.</p>
+                <div class="whisper-actions s-actions">
+                  <button id="meeting-export-folder-pick" class="s-action btn btn-secondary compact">Choose export folder…</button>
+                  <button id="meeting-export-folder-clear" class="s-action btn btn-secondary compact" disabled>Disable auto-save</button>
+                </div>
+                <p class="s-help">Choose a folder outside your Obsidian vault. Onscreenly never writes to the vault.</p>
+              </div>
+            </div>
+            <div class="s-field">
+              <span class="s-field-label">Export a saved meeting</span>
+              <div id="meeting-export-list" class="s-field-stack"></div>
+              <p id="meeting-export-status" class="s-status" role="status" aria-live="polite"></p>
+            </div>
           </div>
           <div class="whisper-actions s-actions">
             <button id="delete-all-data" class="s-action danger btn btn-danger compact">Delete all my data…</button>

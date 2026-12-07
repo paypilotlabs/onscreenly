@@ -19,7 +19,11 @@ const { startAppLink, stopAppLink, recordEvent } = require('../../src/integratio
 const { createMeetingStore } = require('../../src/meetings/meetings');
 const { createMeetingMemory } = require('../../src/meetings/meeting-memory');
 const { isMac, isWindows } = require('./platform');
-const { meetingHistoryKeep, registerMeetingHistoryIpc } = require('./meeting-history');
+const {
+  meetingHistoryKeep,
+  registerMeetingHistoryIpc,
+  saveMeetingMarkdownToAutoFolder,
+} = require('./meeting-history');
 const { session, send, MAX_TRANSCRIPT_TURNS } = require('./session');
 const { getWin, createWindow, registerWindowIpc } = require('./window');
 const { initWhisper, shutdownWhisper, registerWhisperIpc } = require('./whisper');
@@ -122,7 +126,8 @@ function launchApp() {
     store: meetingStore,
     llmFactory: () => createLLM(store.getSettings()),
     getKeep: () => meetingHistoryKeep(store.getSettings()),
-    log: (msg) => console.log('[meetings]', msg)
+    log: (msg) => console.log('[meetings]', msg),
+    onNotesWritten: (meeting) => saveMeetingMarkdownToAutoFolder(meeting)
   });
   session.meetingStore = meetingStore;
   session.meetingMemory = meetingMemory;
